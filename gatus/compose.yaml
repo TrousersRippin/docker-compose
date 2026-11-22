@@ -17,7 +17,7 @@ services:
       - /opt/stacks/gatus/config:/config:ro
       - /opt/stacks/gatus/data:/data:rw
     ports:
-      - 8081:8080/tcp
+      - 8081:8081/tcp
     networks:
       - proxy
 
