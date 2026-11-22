@@ -16,6 +16,8 @@ services:
       - 3333:3333/tcp
       - 69:69/udp
       - 8084:80/tcp
+    healthcheck:
+      disable: true
     networks:
       - proxy
 
