@@ -13,7 +13,7 @@ services:
       DOZZLE_AUTH_OIDC_NAME: OIDC
       DOZZLE_AUTH_OIDC_SCOPES: dozzle_roles
       DOZZLE_AUTH_PROVIDER: oidc
-      DOZZLE_ENABLE_ACTIONS: "true"
+      DOZZLE_ENABLE_ACTIONS: "false"
       DOZZLE_HOSTNAME: homelab
       DOZZLE_NO_ANALYTICS: "true"
     env_file: secret.env  # DOZZLE_AUTH_OIDC_CLIENT_SECRET, DOZZLE_AUTH_OIDC_ISSUER

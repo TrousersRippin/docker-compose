@@ -11,7 +11,7 @@ services:
       TZ: Europe/Stockholm
     volumes:
       - /opt/stacks/ghost/config/config.production.json:/var/lib/ghost/config.production.json:ro
-      - /opt/stacks/ghost/config:/var/lib/ghost/content:rw
+      - /opt/stacks/ghost/content:/var/lib/ghost/content:rw
     ports:
       - 2368:2368/tcp
     networks:

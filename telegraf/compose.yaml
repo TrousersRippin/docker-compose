@@ -9,15 +9,8 @@ services:
     command: ["--non-strict-env-handling"]
     environment:
       TZ: Europe/Stockholm
-      HOST_ETC: /hostfs/etc
-      HOST_PROC: /hostfs/proc
-      HOST_SYS: /hostfs/sys
-      HOST_VAR: /hostfs/var
-      HOST_RUN: /hostfs/run
-      HOST_MOUNT_PREFIX: /hostfs
     volumes:
       - /opt/stacks/telegraf/config/telegraf.conf:/etc/telegraf/telegraf.conf:ro
-      - /:/hostfs:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
     ports:
       - 9273:9273/tcp
