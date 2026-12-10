@@ -11,6 +11,7 @@ services:
       - run
       - --server.http.listen-addr=0.0.0.0:12345
       - --storage.path=/var/lib/alloy/data
+      # Needed for syslog_format = "raw" on the UniFi listener
       - --stability.level=experimental
       - /etc/alloy/config.alloy
     environment:
@@ -22,7 +23,6 @@ services:
       - /run:/run:ro
       - /run/udev/data:/run/udev/data:ro
       - /sys:/sys:ro
-      - /var/lib/docker:/var/lib/docker:ro
       - /var/log:/var/log:ro
       - /var/log/journal:/var/log/journal:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
