@@ -12,6 +12,7 @@ services:
     env_file: secret.env  # CF_API_EMAIL, CF_DNS_API_TOKEN
     volumes:
       - /opt/stacks/traefik/config:/etc/traefik:ro
+      - /opt/stacks/traefik/certs:/certs:ro
       - /opt/stacks/traefik/data:/data:rw
       - /opt/stacks/traefik/log:/var/log/traefik:rw
     ports:
