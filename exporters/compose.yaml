@@ -1,13 +1,30 @@
 services:
+  postgres-exporter:
+    image: ghcr.io/prometheus-community/postgres-exporter:latest
+    container_name: postgres-exporter
+    hostname: postgres-exporter
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - --collector.postmaster
+      - --collector.stat_checkpointer
+    environment:
+      TZ: Europe/Stockholm
+      DATA_SOURCE_URI: postgres:5432/postgres?sslmode=require
+      DATA_SOURCE_USER: postgres_exporter
+    env_file: secret.env  # DATA_SOURCE_PASS
+    user: 65534:65534
+    networks:
+      - proxy
+
   smartctl-exporter:
-    image: quay.io/prometheuscommunity/smartctl-exporter:latest
+    image: ghcr.io/prometheus-community/smartctl-exporter:latest
     container_name: smartctl-exporter
     hostname: smartctl-exporter
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
-    # Devices are listed explicitly: smartctl's scan only finds NVMe drives by
-    # their controller node (/dev/nvme0), which isn't passed in below.
     command:
       - --smartctl.device=/dev/sda
       - --smartctl.device=/dev/sdb
@@ -18,9 +35,6 @@ services:
       - --smartctl.device=/dev/nvme1n1
     environment:
       TZ: Europe/Stockholm
-    # Disks are passed by serial so a disk keeps its device name here even if
-    # the host reorders /dev/sdX. The host names they had when this was written
-    # are kept as the container names, so they match lsblk today.
     devices:
       - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0295397:/dev/sda
       - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0298008:/dev/sdb
@@ -29,8 +43,6 @@ services:
       - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0295478:/dev/sde
       - /dev/disk/by-id/nvme-KINGSTON_OM8SEP4512Q-A0_50026B7687049AAC:/dev/nvme0n1
       - /dev/disk/by-id/nvme-KINGSTON_OM8PGP4256Q-A0_50026B738437206F:/dev/nvme1n1
-    # Root is needed to open the raw devices; capabilities are cut down to
-    # SYS_RAWIO (ATA passthrough) and SYS_ADMIN (NVMe admin commands).
     user: 0:0
     cap_drop:
       - ALL
