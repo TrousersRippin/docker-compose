@@ -1,0 +1,45 @@
+services:
+  smartctl-exporter:
+    image: quay.io/prometheuscommunity/smartctl-exporter:latest
+    container_name: smartctl-exporter
+    hostname: smartctl-exporter
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    # Devices are listed explicitly: smartctl's scan only finds NVMe drives by
+    # their controller node (/dev/nvme0), which isn't passed in below.
+    command:
+      - --smartctl.device=/dev/sda
+      - --smartctl.device=/dev/sdb
+      - --smartctl.device=/dev/sdc
+      - --smartctl.device=/dev/sdd
+      - --smartctl.device=/dev/sde
+      - --smartctl.device=/dev/nvme0n1
+      - --smartctl.device=/dev/nvme1n1
+    environment:
+      TZ: Europe/Stockholm
+    # Disks are passed by serial so a disk keeps its device name here even if
+    # the host reorders /dev/sdX. The host names they had when this was written
+    # are kept as the container names, so they match lsblk today.
+    devices:
+      - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0295397:/dev/sda
+      - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0298008:/dev/sdb
+      - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0301746:/dev/sdc
+      - /dev/disk/by-id/ata-WDC_WD30EFRX-68EUZN0_WD-WCC4N0FSDKX1:/dev/sdd
+      - /dev/disk/by-id/ata-WDC_WD30EFRX-68AX9N0_WD-WCC1T0295478:/dev/sde
+      - /dev/disk/by-id/nvme-KINGSTON_OM8SEP4512Q-A0_50026B7687049AAC:/dev/nvme0n1
+      - /dev/disk/by-id/nvme-KINGSTON_OM8PGP4256Q-A0_50026B738437206F:/dev/nvme1n1
+    # Root is needed to open the raw devices; capabilities are cut down to
+    # SYS_RAWIO (ATA passthrough) and SYS_ADMIN (NVMe admin commands).
+    user: 0:0
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_RAWIO
+      - SYS_ADMIN
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
