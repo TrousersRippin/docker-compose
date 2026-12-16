@@ -1,3 +1,4 @@
+---
 services:
   postgres-exporter:
     image: ghcr.io/prometheus-community/postgres-exporter:latest
