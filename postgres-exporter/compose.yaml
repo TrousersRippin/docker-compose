@@ -6,6 +6,11 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    # Off by default; needed by the Grafana dashboard (uptime, and PG17+
+    # checkpoint stats, which moved from pg_stat_bgwriter to pg_stat_checkpointer).
+    command:
+      - --collector.postmaster
+      - --collector.stat_checkpointer
     environment:
       TZ: Europe/Stockholm
       DATA_SOURCE_URI: postgres:5432/postgres?sslmode=require
