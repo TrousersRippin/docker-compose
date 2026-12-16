@@ -50,6 +50,8 @@ services:
     cap_add:
       - SYS_RAWIO
       - SYS_ADMIN
+    ports:
+      - 9633:9633/tcp
     networks:
       - proxy
 
