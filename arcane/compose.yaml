@@ -10,6 +10,7 @@ services:
     environment:
       TZ: Europe/Stockholm
       ARCANE_ANALYTICS_ENABLED: "false"
+      ARCANE_METRICS_ENABLED: "false"
       ARCANE_OIDC_CLIENT_ID: arcane
       ARCANE_OIDC_ENABLED: "true"
       ARCANE_OIDC_MERGE_ACCOUNTS: "true"

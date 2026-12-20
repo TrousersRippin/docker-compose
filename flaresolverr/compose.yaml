@@ -13,8 +13,6 @@ services:
       LOG_FILE: none
       LOG_HTML: "false"
       CAPTCHA_SOLVER: none
-    volumes:
-      - /opt/stacks/flaresolverr/config:/config:rw
     ports:
       - 8191:8191/tcp
     networks:
