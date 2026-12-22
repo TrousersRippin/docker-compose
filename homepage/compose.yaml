@@ -9,7 +9,8 @@ services:
       - no-new-privileges:true
     environment:
       TZ: Europe/Stockholm
-    env_file: secret.env  # HOMEPAGE_ALLOWED_HOSTS
+      HOMEPAGE_MCP_ENABLED: "true"
+    env_file: secret.env  # HOMEPAGE_ALLOWED_HOSTS #HOMEPAGE_MCP_TOKEN
     volumes:
       - /opt/stacks/homepage/config:/config:rw
       - /opt/stacks/homepage/icons:/app/public/icons:rw
