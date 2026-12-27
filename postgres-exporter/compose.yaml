@@ -8,11 +8,12 @@ services:
     security_opt:
       - no-new-privileges:true
     command:
+      - --config.file=
+      - --datasource.uri=postgres:5432/postgres?sslmode=require
       - --collector.postmaster
       - --collector.stat_checkpointer
     environment:
       TZ: Europe/Stockholm
-      DATA_SOURCE_URI: postgres:5432/postgres?sslmode=require
       DATA_SOURCE_USER: postgres_exporter
     env_file: secret.env  # DATA_SOURCE_PASS
     ports:
