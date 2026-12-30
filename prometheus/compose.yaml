@@ -16,7 +16,6 @@ services:
       TZ: Europe/Stockholm
     volumes:
       - /opt/stacks/prometheus/config/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
-      - /opt/stacks/prometheus/config/secrets:/etc/prometheus/secrets:ro
       - prometheus-data:/prometheus:rw
     ports:
       - 9090:9090/tcp
