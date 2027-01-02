@@ -15,7 +15,7 @@ services:
     volumes:
       - /opt/stacks/filebrowser/config:/home/filebrowser/config:rw
       - /opt/stacks/filebrowser/data:/home/filebrowser/data:rw
-      - /home/troy:/mnt/home-troy:rw
+      - /home/super:/mnt/home-super:rw
       - /mnt:/mnt/host-mnt:rw
       - /opt/stacks:/mnt/host-opt:rw
     ports:

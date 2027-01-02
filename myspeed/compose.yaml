@@ -1,7 +1,7 @@
 ---
 services:
   myspeed:
-    image: docker.io/germannewsmaker/myspeed:latest
+    image: docker.io/germannewsmaker/myspeed:development
     container_name: myspeed
     hostname: myspeed
     restart: unless-stopped

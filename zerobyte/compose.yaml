@@ -13,7 +13,7 @@ services:
     env_file: secret.env  # APP_SECRET, BASE_URL, TRUSTED_ORIGINS, WEBHOOK_ALLOWED_ORIGINS
     volumes:
       - /opt/stacks/zerobyte:/var/lib/zerobyte:rw
-      - /home/troy/.config/rclone:/home/troy/.config/rclone:ro
+      - /home/super/.config/rclone:/home/troy/.config/rclone:ro
       - /opt/stacks:/data:rw
     ports:
       - 4096:4096/tcp
