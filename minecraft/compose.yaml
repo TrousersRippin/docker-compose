@@ -1,0 +1,35 @@
+---
+services:
+  minecraft:
+    image: ghcr.io/itzg/minecraft-bedrock-server:latest
+    container_name: minecraft
+    hostname: minecraft
+    restart: unless-stopped
+    network_mode: host
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TZ: Europe/Stockholm
+      UID: 1000
+      GID: 1000
+      ALLOW_CHEATS: "true"
+      ALLOW_LIST: "true"
+      DEFAULT_PLAYER_PERMISSION_LEVEL: member
+      DIFFICULTY: peaceful
+      EULA: "TRUE"
+      FORCE_GAMEMODE: "true"
+      GAMEMODE: creative
+      MAX_PLAYERS: 3
+      ONLINE_MODE: "true"
+      SERVER_PORT: 19132
+      SERVER_UDP_PORTS: 19140-19155
+      VERSION: LATEST
+    env_file: secret.env  # ALLOW_LIST_USERS, LEVEL_NAME, OPS, SERVER_NAME
+    volumes:
+      - /opt/stacks/minecraft/data:/data:rw
+    ports:
+      - 19132:19132/tcp
+      - 7551:7551/udp
+      - 19140-19155:19140-19155/udp
+    stdin_open: true
+    tty: true
